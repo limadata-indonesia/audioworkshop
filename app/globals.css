@@ -40,3 +40,8 @@ body {
 .t-col-wrap:hover .t-col-up,
 .t-col-wrap:hover .t-col-down,
 .t-col-wrap:hover .t-col-up2 { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-track { animation: none; }
+  .t-col-up, .t-col-down, .t-col-up2 { animation: none; }
+}

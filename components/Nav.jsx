@@ -74,7 +74,7 @@ export default function Nav() {
                 ) : (
                   <Link href={l.href} className={`flex items-center gap-1 ${itemBase} ${active ? "text-[#C9A84C]" : "text-[#8A8A96] hover:text-[#F0F0F2]"}`}>{TriggerInner}</Link>
                 )}
-                <div className="absolute left-0 top-full pt-3 hidden group-hover:block">
+                <div className="absolute left-0 top-full pt-3 hidden group-hover:block group-focus-within:block">
                   <div className="min-w-[220px] rounded-lg border border-[#1E1E26] bg-[#0C0C0E] shadow-2xl shadow-black/50 py-2">
                     {l.items.map((i) => (
                       <Link

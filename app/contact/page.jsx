@@ -69,7 +69,7 @@ export default function Page({ searchParams }) {
                 <textarea name="message" required rows="5" className="w-full bg-[#0C0C0E] border border-[#1E1E26] focus:border-[#C9A84C]/60 text-[#F0F0F2] rounded-lg px-4 py-3 text-sm outline-none transition-colors resize-none placeholder-[#8A8A96]/40" placeholder="Tell us what you're looking for..." />
               </div>
 
-              <button type="submit" className="w-full bg-[#C9A84C] hover:bg-[#B8963E] text-white font-bold py-4 rounded-lg text-sm tracking-wider uppercase transition-colors">
+              <button type="submit" className="w-full bg-[#C9A84C] hover:bg-[#B8963E] text-[#0C0C0E] font-bold py-4 rounded-lg text-sm tracking-wider uppercase transition-colors">
                 Send Message
               </button>
             </form>
@@ -122,8 +122,8 @@ export default function Page({ searchParams }) {
           <div className="bg-[#131316] border border-[#1E1E26] rounded-xl p-6">
             <h3 className="text-[#F0F0F2] font-bold mb-2">Business Hours</h3>
             <div className="space-y-1 text-sm">
-              <div className="flex justify-between text-[#8A8A96]"><span>Monday – Friday</span><span>09:00 – 18:00</span></div>
-              <div className="flex justify-between text-[#8A8A96]"><span>Saturday</span><span>09:00 – 15:00</span></div>
+              <div className="flex justify-between text-[#C9C9D2]"><span>Monday – Friday</span><span>09:00 – 18:00</span></div>
+              <div className="flex justify-between text-[#C9C9D2]"><span>Saturday</span><span>09:00 – 15:00</span></div>
               <div className="flex justify-between text-[#8A8A96]"><span>Sunday</span><span>Closed</span></div>
             </div>
           </div>

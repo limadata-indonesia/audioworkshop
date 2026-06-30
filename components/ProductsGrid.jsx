@@ -30,7 +30,7 @@ export default function ProductsGrid({ initialCategory }) {
               onClick={() => selectCategory(c.value)}
               className={`px-4 py-2 rounded-full text-sm font-semibold border transition-colors ${
                 active === c.value
-                  ? "bg-[#C9A84C] border-[#C9A84C] text-white"
+                  ? "bg-[#C9A84C] border-[#C9A84C] text-[#0C0C0E]"
                   : "border-[#1E1E26] text-[#8A8A96] hover:border-[#C9A84C]/50 hover:text-[#F0F0F2]"
               }`}
             >
@@ -73,7 +73,7 @@ export default function ProductsGrid({ initialCategory }) {
 
         {filtered.length > 0 && (
           <div className="mt-12 flex flex-col items-center gap-4">
-            <p className="text-[#6A6A76] text-xs tracking-wider uppercase">
+            <p className="text-[#8A8A96] text-xs tracking-wider uppercase">
               Showing {shown.length} of {filtered.length} products
             </p>
             {visible < filtered.length && (

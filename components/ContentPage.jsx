@@ -33,7 +33,7 @@ function Body({ items, leadFirst }) {
     flush();
     const isLead = leadFirst && out.length === 0 && i === 0;
     out.push(
-      <p key={`p${i}`} className={isLead ? "text-[#C9C9D2] text-lg leading-relaxed mb-2" : "text-[#8A8A96] leading-relaxed"}>
+      <p key={`p${i}`} className={isLead ? "text-[#C9C9D2] text-lg leading-relaxed mb-2" : "text-[#8A8A96] text-sm leading-relaxed"}>
         {b.text}
       </p>
     );
@@ -115,7 +115,7 @@ export default function ContentPage({ slug, eyebrow = "Audio Workshop" }) {
 
         {/* CTA */}
         <div className="mt-16 pt-8 border-t border-[#1E1E26] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <p className="text-[#6A6A76] text-sm">Have questions? Our team is here to help.</p>
+          <p className="text-[#8A8A96] text-sm">Have questions? Our team is here to help.</p>
           <a href="/contact" className="inline-block bg-[#C9A84C] hover:bg-[#B8963E] text-[#0C0C0E] font-bold px-8 py-3.5 text-xs tracking-[0.2em] uppercase transition-colors whitespace-nowrap">
             Get in Touch
           </a>

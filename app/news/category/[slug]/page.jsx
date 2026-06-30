@@ -40,7 +40,7 @@ export default function Page({ params }) {
               )}
             </div>
             <div className="p-6 flex flex-col flex-1">
-              <p className="text-[#6A6A76] text-[0.6875rem] mb-2">{fmtDate(a.date)}</p>
+              <p className="text-[#8A8A96] text-[0.6875rem] mb-2">{fmtDate(a.date)}</p>
               <h2 className="text-[#F0F0F2] font-black text-lg group-hover:text-[#C9A84C] transition-colors mb-2 line-clamp-2">{a.title}</h2>
               {a.excerpt && <p className="text-[#8A8A96] text-sm line-clamp-3 flex-1">{a.excerpt}</p>}
             </div>

@@ -35,9 +35,9 @@ export default function Page() {
                 <div className="p-6 border-t border-white/5">
                   <div className="flex items-center justify-between mb-3">
                     <h2 className="text-[#F0F0F2] font-black text-xl group-hover:text-[#C9A84C] transition-colors">{b.name}</h2>
-                    {b.country && <span className="text-[#6A6A76] text-xs border border-white/8 px-2 py-0.5">{b.country}</span>}
+                    {b.country && <span className="text-[#8A8A96] text-xs border border-white/8 px-2 py-0.5">{b.country}</span>}
                   </div>
-                  {b.tagline && <p className="text-[#6A6A76] text-xs leading-relaxed">{b.tagline}</p>}
+                  {b.tagline && <p className="text-[#8A8A96] text-xs leading-relaxed">{b.tagline}</p>}
                 </div>
               </Link>
             ))}

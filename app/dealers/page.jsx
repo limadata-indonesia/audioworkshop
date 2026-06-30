@@ -40,7 +40,7 @@ export default function Page() {
           <div key={group.region} id={regionSlug(group.region)} className="scroll-mt-24">
             <div className="flex items-center gap-4 mb-6">
               <h2 className="text-[#F0F0F2] font-black text-xl whitespace-nowrap">{group.region}</h2>
-              <span className="text-[#6A6A76] text-sm">{group.items.length}</span>
+              <span className="text-[#8A8A96] text-sm">{group.items.length}</span>
               <div className="flex-1 h-px bg-[#1E1E26]" />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

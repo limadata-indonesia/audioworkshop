@@ -76,13 +76,16 @@ export default function HomePage() {
         <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(201,168,76,0.03), transparent)" }} />
         <div className="relative max-w-7xl mx-auto px-6">
           <h2 className="text-3xl md:text-4xl font-black text-[#F0F0F2] text-center mb-14 tracking-tight">Browse by Category</h2>
-          <div className="no-scrollbar flex gap-2 overflow-x-auto pb-4 md:pb-0 md:grid md:grid-cols-9 md:gap-0 md:overflow-visible">
-            {categories.map((cat) => (
-              <Link key={cat.slug} href={`/products?category=${cat.slug}`} className="group flex flex-col items-center gap-4 px-3 py-6 min-w-[100px] md:min-w-0 rounded-xl transition-all duration-300 hover:bg-white/3 cursor-pointer no-underline text-inherit">
-                <div className="w-14 h-14 text-[#3A3A46] group-hover:text-[#C9A84C] transition-colors duration-300" dangerouslySetInnerHTML={{ __html: cat.icon }} />
-                <span className="text-[#6A6A76] group-hover:text-[#C9A84C] text-[0.625rem] font-bold tracking-[0.15em] uppercase text-center leading-tight transition-colors duration-300 whitespace-pre-line">{cat.label}</span>
-              </Link>
-            ))}
+          <div className="relative md:contents">
+            <div className="no-scrollbar flex gap-2 overflow-x-auto pb-4 md:pb-0 md:grid md:grid-cols-9 md:gap-0 md:overflow-visible">
+              {categories.map((cat) => (
+                <Link key={cat.slug} href={`/products?category=${cat.slug}`} className="group flex flex-col items-center gap-4 px-3 py-6 min-w-[100px] md:min-w-0 rounded-xl transition-all duration-300 hover:bg-white/3 cursor-pointer no-underline text-inherit">
+                  <div className="w-14 h-14 text-[#3A3A46] group-hover:text-[#C9A84C] transition-colors duration-300" dangerouslySetInnerHTML={{ __html: cat.icon }} />
+                  <span className="text-[#8A8A96] group-hover:text-[#C9A84C] text-[0.625rem] font-bold tracking-[0.15em] uppercase text-center leading-tight transition-colors duration-300 whitespace-pre-line">{cat.label}</span>
+                </Link>
+              ))}
+            </div>
+            <div className="md:hidden pointer-events-none absolute top-0 right-0 h-full w-16" style={{ background: "linear-gradient(to right, transparent, #0A0A0C)" }} aria-hidden="true" />
           </div>
         </div>
       </section>
@@ -212,7 +215,7 @@ export default function HomePage() {
               <span className="text-[#C9A84C] text-[0.625rem] font-bold tracking-[0.2em] uppercase">News</span>
             </div>
             <h2 className="text-2xl md:text-3xl font-black text-[#F0F0F2] leading-tight tracking-tight mb-4">Latest News</h2>
-            <p className="text-[#6A6A76] text-sm leading-relaxed mb-6">Stay up to date with the latest from Audio Workshop — new product arrivals, exclusive brand launches, installation spotlights, and industry events across Indonesia.</p>
+            <p className="text-[#8A8A96] text-sm leading-relaxed mb-6">Stay up to date with the latest from Audio Workshop — new product arrivals, exclusive brand launches, installation spotlights, and industry events across Indonesia.</p>
             <Link href="/news" className="text-[#C9A84C] text-xs font-bold tracking-widest uppercase hover:underline">All News →</Link>
           </div>
           {/* Two-row scroll track */}
@@ -231,9 +234,9 @@ export default function HomePage() {
                     )}
                   </div>
                   <div className="p-5 flex flex-col flex-1" style={{ background: "#0C0C0E" }}>
-                    <p className="text-[#6A6A76] text-[0.6875rem] mb-2">{fmtDate(n.date)}</p>
+                    <p className="text-[#8A8A96] text-[0.6875rem] mb-2">{fmtDate(n.date)}</p>
                     <h3 className="text-[#F0F0F2] font-bold text-sm leading-snug group-hover:text-[#C9A84C] transition-colors mb-2 line-clamp-2">{n.title}</h3>
-                    <p className="text-[#6A6A76] text-xs line-clamp-2 leading-relaxed flex-1">{n.excerpt}</p>
+                    <p className="text-[#8A8A96] text-xs line-clamp-2 leading-relaxed flex-1">{n.excerpt}</p>
                     <span className="text-[#C9A84C] text-[0.6875rem] font-bold tracking-wider uppercase mt-4">Read More →</span>
                   </div>
                 </Link>
@@ -281,7 +284,7 @@ export default function HomePage() {
                 <div className="w-8 h-8 rounded-full border-2 border-[#0C0C0E]" style={{ background: "linear-gradient(135deg, #1E2020, #2A2A34)" }} />
                 <div className="w-8 h-8 rounded-full border-2 border-[#0C0C0E]" style={{ background: "linear-gradient(135deg, #201E20, #2A2A34)" }} />
               </div>
-              <span className="text-[#6A6A76] text-xs">500+ happy customers</span>
+              <span className="text-[#8A8A96] text-xs">500+ happy customers</span>
             </div>
           </div>
         </div>

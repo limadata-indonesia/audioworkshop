@@ -31,13 +31,16 @@ export default function HeroSlider() {
   }, [i, paused, n]);
 
   return (
-    <section className="pt-16" style={{ background: "#0C0C0E" }}>
+    <section className="pt-16" style={{ background: "#0C0C0E" }} role="region" aria-label="Product showcase" aria-roledescription="carousel">
       <div
-        className="relative w-full overflow-hidden"
+        className="relative w-full overflow-hidden min-h-[220px] sm:min-h-0"
         style={{ aspectRatio: "1900 / 650" }}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
+        <div aria-live="polite" aria-atomic="true" className="sr-only">
+          {slides[i].alt}
+        </div>
         {slides.map((s, idx) => (
           <img
             key={s.src}
@@ -45,6 +48,9 @@ export default function HeroSlider() {
             alt={s.alt}
             loading={idx === 0 ? "eager" : "lazy"}
             aria-hidden={idx === i ? undefined : "true"}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`Slide ${idx + 1} of ${n}`}
             className="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-out"
             style={{ opacity: idx === i ? 1 : 0 }}
           />

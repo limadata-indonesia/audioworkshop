@@ -38,7 +38,9 @@ export default function Footer() {
               Subscribe to our newsletter to get the latest product arrivals, exclusive offers &amp; more
             </p>
             <form action="https://formsubmit.co/info@audioworkshop.co.id" method="POST" className="relative max-w-sm border-b border-[#3A3A46] focus-within:border-[#C9A84C] transition-colors">
+              <label htmlFor="footer-email" className="sr-only">Email address for newsletter</label>
               <input
+                id="footer-email"
                 type="email"
                 name="email"
                 required
@@ -53,7 +55,7 @@ export default function Footer() {
 
           {/* Follow us */}
           <div className="lg:text-right">
-            <p className="text-[#6A6A76] text-sm mb-4">Follow us</p>
+            <p className="text-[#8A8A96] text-sm mb-4">Follow us</p>
             <a href="mailto:info@audioworkshop.co.id" className="block text-[#F0F0F2] hover:text-[#C9A84C] text-sm transition-colors mb-1">info@audioworkshop.co.id</a>
             <a href="tel:+622165309074" className="block text-[#F0F0F2] hover:text-[#C9A84C] text-sm transition-colors mb-5">(021) 65309074</a>
             <div className="flex gap-3 lg:justify-end">
@@ -68,11 +70,11 @@ export default function Footer() {
 
         {/* Credits row */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mt-16 mb-8 text-sm">
-          <p className="text-[#6A6A76]">
+          <p className="text-[#8A8A96]">
             Website by <span className="text-[#C9A84C]">Limadata Indonesia</span>
           </p>
-          <Link href="/quality-policy" className="text-[#6A6A76] hover:text-[#C9A84C] transition-colors">Quality Policy</Link>
-          <p className="text-[#6A6A76]">© {year} Audioworkshop</p>
+          <Link href="/quality-policy" className="text-[#8A8A96] hover:text-[#C9A84C] transition-colors">Quality Policy</Link>
+          <p className="text-[#8A8A96]">© {year} Audioworkshop</p>
         </div>
       </div>
 

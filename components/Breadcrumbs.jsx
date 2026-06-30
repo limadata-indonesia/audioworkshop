@@ -53,7 +53,7 @@ export default function Breadcrumbs() {
               {last ? (
                 <span className="text-[#C9A84C] font-semibold truncate max-w-[260px]">{c.label}</span>
               ) : (
-                <Link href={c.href} className="text-[#6A6A76] hover:text-[#F0F0F2] transition-colors">{c.label}</Link>
+                <Link href={c.href} className="text-[#8A8A96] hover:text-[#F0F0F2] transition-colors">{c.label}</Link>
               )}
             </span>
           );
