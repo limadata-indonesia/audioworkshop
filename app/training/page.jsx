@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Training Center — Audio Workshop Indonesia",
+  title: "Training Center",
   description:
     "Audioworkshop Installer Institute — Indonesia's comprehensive car audio training center since 2001, with international certification.",
 };

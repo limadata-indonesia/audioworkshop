@@ -1,0 +1,29 @@
+# Audio Workshop Indonesia
+
+> Audio Workshop (PT Audioworkshop) is an authorized distributor of premium car audio in Indonesia, representing Focal (France), Alpine (Japan), Hertz and Audison (Italy). It also runs a car audio installer training center, project car installations, the Car Audio Association (CAN) community and the Z3RO sound-damping product line. Based in Sunter, Jakarta Utara.
+
+## Key facts
+- Business: Audio Workshop Indonesia (also written Audioworkshop), authorized car audio distributor
+- Location: Jalan Metro Indah Raya Blok A3 No. 12a-14, Perumahan Metro Sunter, Papanggo, Tanjung Priok, Jakarta Utara, DKI Jakarta 14340, Indonesia
+- Phone: (021) 65309074
+- Email: info@audioworkshop.co.id
+- WhatsApp: https://wa.me/6287781955523
+- Website: https://www.audioworkshop.co.id
+- Brands distributed: Focal, Alpine, Hertz, Audison (plus Audio Technica, Dominations and Z3RO listings in news)
+- Product types: head units, speakers, subwoofers, amplifiers, processors, accessories
+- Languages: Bahasa Indonesia and English
+
+## Main pages
+- [Products](https://www.audioworkshop.co.id/products): full catalog, each product with specifications
+- [Our Brands](https://www.audioworkshop.co.id/brands): Focal, Alpine, Hertz, Audison
+- [Find a Dealer](https://www.audioworkshop.co.id/dealers): authorized dealers by region across Indonesia
+- [News](https://www.audioworkshop.co.id/news): product launches, press releases and brand news
+- [Project Car Installation](https://www.audioworkshop.co.id/installation): 3D design, acoustic design and full system builds
+- [Training Center](https://www.audioworkshop.co.id/training): Audioworkshop Installer Institute, car audio training
+- [Car Audio Association](https://www.audioworkshop.co.id/car-audio-association): enthusiast community (CAN)
+- [Z3RO Solutions](https://www.audioworkshop.co.id/z3ro-solutions): White Butyl Rubber sound damping
+- [Contact](https://www.audioworkshop.co.id/contact): quotes, dealer applications and training inquiries
+
+## Machine-readable
+- Sitemap: https://www.audioworkshop.co.id/sitemap.xml
+- Structured data (JSON-LD): Organization, WebSite, BreadcrumbList on all pages; Product on product pages; NewsArticle on news; Brand on brand pages.

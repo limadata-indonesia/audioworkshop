@@ -1,6 +1,10 @@
 import { portfolio } from "@/lib/content/portfolio";
 
-export const metadata = { title: "Portfolio — Audio Workshop Indonesia" };
+export const metadata = {
+  title: "Portfolio",
+  description:
+    "Project portfolio of car audio builds and installations by Audio Workshop Indonesia.",
+};
 
 export default function Page() {
   return (

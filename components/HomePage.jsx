@@ -99,9 +99,9 @@ export default function HomePage({ news = [] }) {
               <div className="w-10 h-px bg-[#C9A84C]" />
               <span className="text-[#C9A84C] text-xs font-bold tracking-[0.25em] uppercase">Audio Workshop</span>
             </div>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-[#F0F0F2] leading-[1.02] tracking-tight mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-[#F0F0F2] leading-[1.02] tracking-tight mb-6">
               Ultimate Car Audio<br />Experience
-            </h2>
+            </h1>
             <div className="space-y-2 mb-8 max-w-md">
               <p className="text-[#C9C9D2] text-base">Only the Best Brands, One Trusted Place.</p>
               <p className="text-[#8A8A96]">From Entry Level to High-End — We&apos;ve Got You Covered!</p>

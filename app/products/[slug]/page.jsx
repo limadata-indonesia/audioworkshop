@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBrand, getBrandName, catLabel } from "@/lib/data";
 import { getAllProducts, getProductBySlug } from "@/lib/cms/woocommerce";
+import JsonLd from "@/components/seo/JsonLd";
+import { SITE_URL, SITE_NAME, abs } from "@/lib/seo";
 import { SetBreadcrumbLabel } from "@/components/layout/breadcrumb-context";
 
 export async function generateStaticParams() {
@@ -12,9 +14,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const product = await getProductBySlug(params.slug);
   if (!product) return {};
+  const description = (product.shortDesc || `${product.name} by ${getBrandName(product.brandSlug) || SITE_NAME}, available through Audio Workshop Indonesia.`).slice(0, 300);
+  const images = product.image ? [{ url: product.image }] : undefined;
   return {
-    title: `${product.name} — Audio Workshop Indonesia`,
-    description: product.shortDesc,
+    title: `${product.name}`,
+    description,
+    alternates: { canonical: `/products/${product.slug}` },
+    openGraph: { type: "website", title: product.name, description, url: `/products/${product.slug}`, images },
+    twitter: { card: "summary_large_image", title: product.name, description, images: product.image ? [product.image] : undefined },
   };
 }
 
@@ -26,8 +33,22 @@ export default async function Page({ params }) {
   const products = await getAllProducts();
   const related = products.filter((p) => p.category === product.category && p.slug !== product.slug).slice(0, 4);
 
+  const productLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.shortDesc || product.name,
+    sku: product.slug,
+    url: abs(`/products/${product.slug}`),
+    image: product.image ? [abs(product.image)] : undefined,
+    category: catLabel(product.category) || undefined,
+    brand: brand ? { "@type": "Brand", name: brand.name } : undefined,
+    additionalProperty: (product.specs || []).slice(0, 20).map((s) => ({ "@type": "PropertyValue", name: s.key, value: s.value })),
+  };
+
   return (
     <>
+      <JsonLd data={productLd} />
       <section className="pt-10 max-w-7xl mx-auto px-6 pb-24">
         <SetBreadcrumbLabel label={product.name} />
         <Link href="/products" className="text-[#8A8A96] hover:text-[#C9A84C] text-sm transition-colors mb-8 inline-block">

@@ -1,7 +1,11 @@
 import { aboutCompany, aboutVisiMisi, aboutIntro, aboutCommitment, aboutSejarah } from "@/lib/content/about";
 import { team } from "@/lib/content/team";
 
-export const metadata = { title: "About Us — Audio Workshop Indonesia" };
+export const metadata = {
+  title: "About Us",
+  description:
+    "About Audio Workshop Indonesia: authorized distributor of premium car audio brands Focal, Alpine, Audison and Hertz, based in Jakarta.",
+};
 
 const initials = (name) =>
   name.replace(/[.,]/g, "").split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();

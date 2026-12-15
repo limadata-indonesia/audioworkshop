@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useBreadcrumbLabel } from "./breadcrumb-context";
+import JsonLd from "../seo/JsonLd";
+import { abs } from "../../lib/seo";
 
 const LABELS = {
   products: "Products",
@@ -42,8 +44,15 @@ export default function Breadcrumbs() {
     crumbs.push({ href: acc, label });
   }
 
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, item: abs(c.href) })),
+  };
+
   return (
     <div className="pt-16 border-b border-white/5" style={{ background: "#0A0A0C" }}>
+      <JsonLd data={breadcrumbLd} />
       <nav aria-label="Breadcrumb" className="no-scrollbar max-w-7xl mx-auto px-6 py-3 flex items-center gap-2 text-xs overflow-x-auto">
         {crumbs.map((c, i) => {
           const last = i === crumbs.length - 1;

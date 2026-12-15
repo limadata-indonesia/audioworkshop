@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { brands, catLabel } from "@/lib/data";
 
-export const metadata = { title: "Our Brands — Audio Workshop Indonesia" };
+export const metadata = {
+  title: "Our Brands",
+  description:
+    "Focal, Alpine, Hertz and Audison: the premium car audio brands distributed in Indonesia by Audio Workshop.",
+};
 
 export default function Page() {
   return (

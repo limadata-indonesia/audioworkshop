@@ -1,6 +1,10 @@
 import Link from "next/link";
 
-export const metadata = { title: "Contact — Audio Workshop Indonesia" };
+export const metadata = {
+  title: "Contact",
+  description:
+    "Contact Audio Workshop Indonesia in Sunter, Jakarta Utara. Call (021) 65309074, WhatsApp or email to request a quote or dealer information.",
+};
 
 const phone = "(021) 65309074";
 const email = "info@audioworkshop.co.id";

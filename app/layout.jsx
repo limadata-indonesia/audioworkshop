@@ -4,25 +4,25 @@ import Nav from "../components/layout/Nav";
 import Breadcrumbs from "../components/layout/Breadcrumbs";
 import Footer from "../components/layout/Footer";
 import { BreadcrumbLabelProvider } from "../components/layout/breadcrumb-context";
+import JsonLd from "../components/seo/JsonLd";
+import { SITE_URL, SITE_NAME, DEFAULT_DESCRIPTION, orgJsonLd, websiteJsonLd } from "../lib/seo";
 
 export const metadata = {
-  title: "Audio Workshop Indonesia — Premium Car Audio",
-  description:
-    "Indonesia's premier authorized distributor of premium car audio systems. Focal, Alpine, Audison, Hertz and more.",
-  metadataBase: new URL("https://audioworkshop.co.id"),
+  metadataBase: new URL(SITE_URL),
+  title: { default: `${SITE_NAME} — Premium Car Audio`, template: `%s | ${SITE_NAME}` },
+  description: DEFAULT_DESCRIPTION,
+  alternates: { canonical: "./" },
+  applicationName: SITE_NAME,
   openGraph: {
-    title: "Audio Workshop Indonesia — Premium Car Audio",
-    description: "Indonesia's premier authorized distributor of premium car audio systems. Focal, Alpine, Audison, Hertz and more.",
-    url: "https://audioworkshop.co.id",
-    siteName: "Audio Workshop Indonesia",
+    siteName: SITE_NAME,
     locale: "id_ID",
     type: "website",
+    title: `${SITE_NAME} — Premium Car Audio`,
+    description: DEFAULT_DESCRIPTION,
+    url: "./",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Audio Workshop Indonesia — Premium Car Audio",
-    description: "Indonesia's premier authorized distributor of premium car audio systems.",
-  },
+  twitter: { card: "summary_large_image", title: `${SITE_NAME} — Premium Car Audio`, description: DEFAULT_DESCRIPTION },
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
 };
 
 export default function RootLayout({ children }) {
@@ -32,6 +32,7 @@ export default function RootLayout({ children }) {
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:bg-[#C9A84C] focus:text-[#0C0C0E] focus:font-bold focus:px-4 focus:py-2 focus:text-sm focus:tracking-wide">
           Skip to main content
         </a>
+        <JsonLd data={[orgJsonLd, websiteJsonLd]} />
         <Nav />
         <BreadcrumbLabelProvider>
           <Breadcrumbs />

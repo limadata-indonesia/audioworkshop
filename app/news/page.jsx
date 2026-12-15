@@ -2,7 +2,11 @@ import Link from "next/link";
 import { fmtDate } from "@/lib/data";
 import { getAllPosts, getCategoryNames } from "@/lib/cms/wp";
 
-export const metadata = { title: "News — Audio Workshop Indonesia" };
+export const metadata = {
+  title: "News",
+  description:
+    "Car audio news, product launches and press releases from Audio Workshop Indonesia and its brands.",
+};
 
 const catSlug = (c) => c.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 

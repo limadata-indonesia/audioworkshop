@@ -1,4 +1,8 @@
-export const metadata = { title: "Car Audio Association — Audio Workshop Indonesia" };
+export const metadata = {
+  title: "Car Audio Association",
+  description:
+    "Car Audio Association (CAN): the Audio Workshop community for car audio enthusiasts and competitors in Indonesia.",
+};
 
 const strip = ["can-1", "can-2", "can-3", "can-4", "can-5", "can-6"];
 

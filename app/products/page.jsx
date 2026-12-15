@@ -1,7 +1,11 @@
 import ProductsGrid from "@/components/ProductsGrid";
 import { getAllProducts } from "@/lib/cms/woocommerce";
 
-export const metadata = { title: "Products — Audio Workshop Indonesia" };
+export const metadata = {
+  title: "Products",
+  description:
+    "Browse head units, speakers, subwoofers, amplifiers, processors and accessories from Focal, Alpine, Audison, Hertz and more.",
+};
 
 export default async function Page({ searchParams }) {
   const products = await getAllProducts();

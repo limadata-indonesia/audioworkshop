@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { brands, getBrand, catLabel } from "@/lib/data";
 import { getAllProducts } from "@/lib/cms/woocommerce";
+import JsonLd from "@/components/seo/JsonLd";
+import { SITE_URL, SITE_NAME, abs } from "@/lib/seo";
 import { SetBreadcrumbLabel } from "@/components/layout/breadcrumb-context";
 
 export function generateStaticParams() {
@@ -10,8 +12,15 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const brand = getBrand(params.slug);
-  if (!brand) return { title: "Brand — Audio Workshop Indonesia" };
-  return { title: `${brand.name} — Audio Workshop Indonesia` };
+  if (!brand) return { title: "Brand" };
+  const desc = `${brand.name} (${brand.country}) car audio, officially distributed in Indonesia by Audio Workshop. ${brand.tagline}.`;
+  return {
+    title: `${brand.name} Car Audio in Indonesia`,
+    description: desc,
+    alternates: { canonical: `/brands/${brand.slug}` },
+    openGraph: { title: `${brand.name} Car Audio in Indonesia`, description: desc, url: `/brands/${brand.slug}` },
+    twitter: { card: "summary_large_image", title: `${brand.name} Car Audio in Indonesia`, description: desc },
+  };
 }
 
 export default async function Page({ params }) {
@@ -21,8 +30,19 @@ export default async function Page({ params }) {
   const products = await getAllProducts();
   const items = products.filter((p) => p.brandSlug === brand.slug);
 
+  const brandLd = {
+    "@context": "https://schema.org",
+    "@type": "Brand",
+    name: brand.name,
+    url: abs(`/brands/${brand.slug}`),
+    slogan: brand.tagline,
+    description: (brand.description || []).join(" "),
+    sameAs: brand.website ? [brand.website] : undefined,
+  };
+
   return (
     <>
+      <JsonLd data={brandLd} />
       <section className="pt-10 pb-0 max-w-7xl mx-auto px-6">
         <SetBreadcrumbLabel label={brand.name} />
         <Link href="/brands" className="text-[#8A8A96] hover:text-[#C9A84C] text-sm transition-colors mb-8 inline-block">← Back to Brands</Link>

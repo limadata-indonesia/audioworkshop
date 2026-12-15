@@ -14,7 +14,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const newsCategories = await getCategoryNames();
   const cat = newsCategories.find((c) => catSlug(c) === params.slug);
-  return { title: cat ? `${cat} News — Audio Workshop Indonesia` : "News — Audio Workshop Indonesia" };
+  if (!cat) return { title: "News" };
+  return {
+    title: `${cat} News`,
+    description: `Latest ${cat} car audio news, launches and press releases from Audio Workshop Indonesia.`,
+    alternates: { canonical: `/news/category/${params.slug}` },
+  };
 }
 
 export default async function Page({ params }) {

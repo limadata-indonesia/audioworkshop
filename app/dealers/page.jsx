@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { dealersByRegion, dealerRegions, dealers } from "@/lib/content/dealers";
 
-export const metadata = { title: "Dealers — Audio Workshop Indonesia" };
+export const metadata = {
+  title: "Dealers",
+  description:
+    "Find an authorized Audio Workshop dealer near you, listed by region across Indonesia.",
+};
 
 const regionSlug = (r) => r.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const firstPhone = (p) => (p || "").split("|")[0].trim();

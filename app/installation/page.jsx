@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Project Car Installation — Audio Workshop Indonesia",
+  title: "Project Car Installation",
   description:
     "Visual 3D design, acoustic product design, and full audio system builds — from demo vehicles to extreme custom projects.",
 };
