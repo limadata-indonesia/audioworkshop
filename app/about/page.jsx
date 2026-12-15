@@ -1,5 +1,5 @@
-import { aboutCompany, aboutVisiMisi, aboutIntro, aboutCommitment, aboutSejarah } from "@/lib/about";
-import { team } from "@/lib/team";
+import { aboutCompany, aboutVisiMisi, aboutIntro, aboutCommitment, aboutSejarah } from "@/lib/content/about";
+import { team } from "@/lib/content/team";
 
 export const metadata = { title: "About Us — Audio Workshop Indonesia" };
 

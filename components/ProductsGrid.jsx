@@ -1,11 +1,11 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { products, productCategories, getBrandName, catLabel } from "@/lib/data";
+import { productCategories, getBrandName, catLabel } from "@/lib/data";
 
 const PAGE = 20;
 
-export default function ProductsGrid({ initialCategory }) {
+export default function ProductsGrid({ products, initialCategory }) {
   // honor ?category= from the URL when it matches a real product category
   const validInitial = productCategories.some((c) => c.value === initialCategory) ? initialCategory : "all";
   const [active, setActive] = useState(validInitial);

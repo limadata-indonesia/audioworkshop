@@ -1,8 +1,9 @@
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
-import Nav from "../components/Nav";
-import Breadcrumbs from "../components/Breadcrumbs";
-import Footer from "../components/Footer";
+import Nav from "../components/layout/Nav";
+import Breadcrumbs from "../components/layout/Breadcrumbs";
+import Footer from "../components/layout/Footer";
+import { BreadcrumbLabelProvider } from "../components/layout/breadcrumb-context";
 
 export const metadata = {
   title: "Audio Workshop Indonesia — Premium Car Audio",
@@ -32,8 +33,10 @@ export default function RootLayout({ children }) {
           Skip to main content
         </a>
         <Nav />
-        <Breadcrumbs />
-        <main id="main-content">{children}</main>
+        <BreadcrumbLabelProvider>
+          <Breadcrumbs />
+          <main id="main-content">{children}</main>
+        </BreadcrumbLabelProvider>
         <Footer />
         <Analytics />
       </body>

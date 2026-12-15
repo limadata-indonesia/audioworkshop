@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { brands, getBrand, productsByBrand, catLabel } from "@/lib/data";
+import { brands, getBrand, catLabel } from "@/lib/data";
+import { getAllProducts } from "@/lib/cms/woocommerce";
+import { SetBreadcrumbLabel } from "@/components/layout/breadcrumb-context";
 
 export function generateStaticParams() {
   return brands.map((b) => ({ slug: b.slug }));
@@ -12,15 +14,17 @@ export async function generateMetadata({ params }) {
   return { title: `${brand.name} — Audio Workshop Indonesia` };
 }
 
-export default function Page({ params }) {
+export default async function Page({ params }) {
   const brand = getBrand(params.slug);
   if (!brand) notFound();
 
-  const items = productsByBrand(brand.slug);
+  const products = await getAllProducts();
+  const items = products.filter((p) => p.brandSlug === brand.slug);
 
   return (
     <>
       <section className="pt-10 pb-0 max-w-7xl mx-auto px-6">
+        <SetBreadcrumbLabel label={brand.name} />
         <Link href="/brands" className="text-[#8A8A96] hover:text-[#C9A84C] text-sm transition-colors mb-8 inline-block">← Back to Brands</Link>
 
         <div className="bg-[#131316] border border-[#1E1E26] rounded-xl overflow-hidden mb-16">

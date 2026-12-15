@@ -1,8 +1,10 @@
 import ProductsGrid from "@/components/ProductsGrid";
+import { getAllProducts } from "@/lib/cms/woocommerce";
 
 export const metadata = { title: "Products — Audio Workshop Indonesia" };
 
-export default function Page({ searchParams }) {
+export default async function Page({ searchParams }) {
+  const products = await getAllProducts();
   return (
     <>
       <section className="pt-10 pb-12 max-w-7xl mx-auto px-6">
@@ -14,7 +16,7 @@ export default function Page({ searchParams }) {
         </p>
       </section>
 
-      <ProductsGrid initialCategory={searchParams?.category} />
+      <ProductsGrid products={products} initialCategory={searchParams?.category} />
     </>
   );
 }

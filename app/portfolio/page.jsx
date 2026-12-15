@@ -1,4 +1,4 @@
-import { portfolio } from "@/lib/portfolio";
+import { portfolio } from "@/lib/content/portfolio";
 
 export const metadata = { title: "Portfolio — Audio Workshop Indonesia" };
 

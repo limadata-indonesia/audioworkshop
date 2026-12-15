@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { getProduct, getBrand, getNewsItem, newsCategories } from "@/lib/data";
+import { useBreadcrumbLabel } from "./breadcrumb-context";
 
 const LABELS = {
   products: "Products",
@@ -24,6 +24,7 @@ const prettify = (s) => s.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCa
 
 export default function Breadcrumbs() {
   const path = usePathname();
+  const dynamicLabel = useBreadcrumbLabel();
   if (!path || path === "/") return null;
 
   const segs = path.split("/").filter(Boolean);
@@ -33,12 +34,11 @@ export default function Breadcrumbs() {
     const seg = segs[i];
     acc += "/" + seg;
     if (seg === "category") continue; // structural segment, not shown
-    const parent = segs[i - 1];
+    const isLast = i === segs.length - 1;
     let label = LABELS[seg] || prettify(seg);
-    if (parent === "products") label = getProduct(seg)?.name || label;
-    else if (parent === "brands") label = getBrand(seg)?.name || label;
-    else if (parent === "news") label = getNewsItem(seg)?.title || label;
-    else if (parent === "category") label = newsCategories.find((c) => c.toLowerCase().replace(/[^a-z0-9]+/g, "-") === seg) || label;
+    // Dynamic routes (product/brand/news article/news category) publish
+    // their real title via SetBreadcrumbLabel — see lib/breadcrumb-context.
+    if (isLast && dynamicLabel) label = dynamicLabel;
     crumbs.push({ href: acc, label });
   }
 

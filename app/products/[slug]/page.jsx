@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { products, getProduct, getBrand, relatedProducts, getBrandName, catLabel } from "@/lib/data";
+import { getBrand, getBrandName, catLabel } from "@/lib/data";
+import { getAllProducts, getProductBySlug } from "@/lib/cms/woocommerce";
+import { SetBreadcrumbLabel } from "@/components/layout/breadcrumb-context";
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const products = await getAllProducts();
   return products.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }) {
-  const product = getProduct(params.slug);
+  const product = await getProductBySlug(params.slug);
   if (!product) return {};
   return {
     title: `${product.name} — Audio Workshop Indonesia`,
@@ -15,16 +18,18 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function Page({ params }) {
-  const product = getProduct(params.slug);
+export default async function Page({ params }) {
+  const product = await getProductBySlug(params.slug);
   if (!product) notFound();
 
   const brand = getBrand(product.brandSlug);
-  const related = relatedProducts(product.category, product.slug);
+  const products = await getAllProducts();
+  const related = products.filter((p) => p.category === product.category && p.slug !== product.slug).slice(0, 4);
 
   return (
     <>
       <section className="pt-10 max-w-7xl mx-auto px-6 pb-24">
+        <SetBreadcrumbLabel label={product.name} />
         <Link href="/products" className="text-[#8A8A96] hover:text-[#C9A84C] text-sm transition-colors mb-8 inline-block">
           ← Back to Products
         </Link>
@@ -56,12 +61,11 @@ export default function Page({ params }) {
             <h1 className="text-3xl md:text-4xl font-black text-[#F0F0F2] mb-4">{product.name}</h1>
             {product.shortDesc && <p className="text-[#8A8A96] text-lg mb-6 leading-relaxed">{product.shortDesc}</p>}
 
-            {product.description && (
-              <div className="prose prose-invert text-[#8A8A96] text-sm leading-relaxed space-y-3 mb-8">
-                {product.description.map((para, i) => (
-                  <p key={i}>{para}</p>
-                ))}
-              </div>
+            {product.descriptionHtml && (
+              <div
+                className="prose prose-invert text-[#8A8A96] text-sm leading-relaxed space-y-3 mb-8"
+                dangerouslySetInnerHTML={{ __html: product.descriptionHtml }}
+              />
             )}
 
             <Link

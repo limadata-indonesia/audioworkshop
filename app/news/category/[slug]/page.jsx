@@ -1,25 +1,32 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { newsCategories, newsByCategory, fmtDate } from "@/lib/data";
+import { fmtDate } from "@/lib/data";
+import { getAllPosts, getCategoryNames } from "@/lib/cms/wp";
+import { SetBreadcrumbLabel } from "@/components/layout/breadcrumb-context";
 
 const catSlug = (c) => c.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const newsCategories = await getCategoryNames();
   return newsCategories.map((c) => ({ slug: catSlug(c) }));
 }
 
 export async function generateMetadata({ params }) {
+  const newsCategories = await getCategoryNames();
   const cat = newsCategories.find((c) => catSlug(c) === params.slug);
   return { title: cat ? `${cat} News — Audio Workshop Indonesia` : "News — Audio Workshop Indonesia" };
 }
 
-export default function Page({ params }) {
+export default async function Page({ params }) {
+  const newsCategories = await getCategoryNames();
   const cat = newsCategories.find((c) => catSlug(c) === params.slug);
   if (!cat) notFound();
-  const items = newsByCategory(cat);
+  const posts = await getAllPosts();
+  const items = posts.filter((n) => n.category === cat);
 
   return (
     <section className="pt-10 pb-24 max-w-7xl mx-auto px-6">
+      <SetBreadcrumbLabel label={cat} />
       <Link href="/news" className="text-[#8A8A96] hover:text-[#C9A84C] text-sm transition-colors mb-8 inline-block">← Back to News</Link>
       <div className="flex items-center gap-3 mb-2">
         <div className="w-8 h-px bg-[#C9A84C]" />

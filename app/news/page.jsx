@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { news, newsCategories, newsByCategory, fmtDate } from "@/lib/data";
+import { fmtDate } from "@/lib/data";
+import { getAllPosts, getCategoryNames } from "@/lib/cms/wp";
 
 export const metadata = { title: "News — Audio Workshop Indonesia" };
 
@@ -27,7 +28,9 @@ function Card({ a }) {
   );
 }
 
-export default function Page() {
+export default async function Page() {
+  const [news, newsCategories] = await Promise.all([getAllPosts(), getCategoryNames()]);
+  const newsByCategory = (cat) => news.filter((n) => n.category === cat);
   const featured = news[0];
   const hotList = news.slice(1, 5);
 

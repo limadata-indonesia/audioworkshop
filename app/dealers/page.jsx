@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { dealersByRegion, dealerRegions, dealers } from "@/lib/data";
+import { dealersByRegion, dealerRegions, dealers } from "@/lib/content/dealers";
 
 export const metadata = { title: "Dealers — Audio Workshop Indonesia" };
 

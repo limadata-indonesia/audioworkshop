@@ -3,8 +3,7 @@ import Link from "next/link";
 import TestimonialCard from "./TestimonialCard";
 import HeroSlider from "./HeroSlider";
 import BrandLogos from "./BrandLogos";
-import { testimonials } from "@/lib/testimonials";
-import { news } from "@/lib/data";
+import { testimonials } from "@/lib/content/testimonials";
 
 /* ── Static content (CMS removed) ─────────────────────── */
 const allBrands = ["Focal", "Alpine", "Hertz", "Audison"];
@@ -46,7 +45,7 @@ function fmtDate(iso) {
   return new Date(iso).toLocaleDateString("id-ID", { year: "numeric", month: "long", day: "numeric" });
 }
 
-export default function HomePage() {
+export default function HomePage({ news = [] }) {
   const brandMarquee = [...allBrands, ...allBrands];
   return (
     <>
@@ -171,6 +170,7 @@ export default function HomePage() {
               width: "max(100cqw, 177.78cqh)",
               height: "max(100cqh, 56.25cqw)",
               border: 0,
+              opacity: 0.5,
             }}
             src="https://www.youtube-nocookie.com/embed/KW0EeH02Rlw?autoplay=1&mute=1&loop=1&playlist=KW0EeH02Rlw&controls=0&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&fs=0&playsinline=1"
             title="Audio Workshop showreel"

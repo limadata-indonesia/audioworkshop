@@ -1,4 +1,4 @@
-import { getPage } from "@/lib/pages";
+import { getPage } from "@/lib/content/pages";
 import { notFound } from "next/navigation";
 
 const Check = () => (

@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { news, getNewsItem, fmtDate, catLabel } from "@/lib/data";
+import { fmtDate, catLabel } from "@/lib/data";
+import { getAllPosts, getPostBySlug } from "@/lib/cms/wp";
+import { SetBreadcrumbLabel } from "@/components/layout/breadcrumb-context";
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const news = await getAllPosts();
   return news.map((n) => ({ slug: n.slug }));
 }
 
 export async function generateMetadata({ params }) {
-  const article = getNewsItem(params.slug);
+  const article = await getPostBySlug(params.slug);
   if (!article) return { title: "News — Audio Workshop Indonesia" };
   return {
     title: `${article.title} — Audio Workshop Indonesia`,
@@ -15,13 +18,14 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function Page({ params }) {
-  const article = getNewsItem(params.slug);
+export default async function Page({ params }) {
+  const article = await getPostBySlug(params.slug);
   if (!article) notFound();
 
   return (
     <>
       <section className="pt-10 max-w-3xl mx-auto px-6 pb-24">
+        <SetBreadcrumbLabel label={article.title} />
         <Link href="/news" className="text-[#8A8A96] hover:text-[#C9A84C] text-sm transition-colors mb-8 inline-block">← Back to News</Link>
 
         <div className="flex items-center gap-3 mb-4">
@@ -37,19 +41,7 @@ export default function Page({ params }) {
           </div>
         )}
 
-        <div className="prose text-[#8A8A96] leading-relaxed space-y-4">
-          {article.body?.map((block, i) => {
-            if (block.type === "h") return <h2 key={i} className="text-[#F0F0F2] text-2xl font-black mt-8 mb-3">{block.text}</h2>;
-            if (block.type === "li")
-              return (
-                <div key={i} className="flex gap-3">
-                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#C9A84C] flex-shrink-0" />
-                  <p className="flex-1">{block.text}</p>
-                </div>
-              );
-            return <p key={i}>{block.text}</p>;
-          })}
-        </div>
+        <div className="prose text-[#8A8A96] leading-relaxed space-y-4" dangerouslySetInnerHTML={{ __html: article.bodyHtml }} />
       </section>
     </>
   );
